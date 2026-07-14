@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap-grid.min.css" integrity="sha512-dOjUSaLkr6G2pwQ7ry9juX+iXw5602zg1kg8yH+guR3uSEidGyCnOEQnGlr7xwu/8WE+pVm1ZNqaIs5ETTIJQg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    {{data.name}} <br>
+    {{data.city}} <br>
+    {{data.contact}} <br>
+    {{data.password}} <br>
+
+    <a href="{% url "home" %}">Logout</a>
+
+<div class="container-sm mt-5">
+
+
+        <h1 class="text-center">---------Query Form----------</h1>
+        <h4 class="text-center text-success mb-3">{{msg}}</h4>
+        {% if form1 %}
+    <form action="{% url "update" pk=pk %}" method="post" class="p-5">
+        {% csrf_token %}
+        {{form1}}
+        <button type="submit" class='mt-3 text-primary'>Query</button>
+    </form>
+    {% endif %}
+    
+    <table class="table table-danger">
+        <thead>
+            <tr>
+                <th class="col">id</th>
+            <th class="col">NAME</th>
+            <th class="col">EMAIL</th>
+            <th class="col">QUERY</th>
+            <th class="col">EDIT</th>
+            <th class="col">DELETE</th>
+        </tr>
+    </thead>
+    {% if data1 %}
+    {% for i in data1 %}
+        <tr>
+            <th scope="row">{{i.id}}</th>
+            <td>{{i.stu_name}}</td>
+            <td>{{i.stu_email}}</td>
+            <td>{{i.stu_query}}</td>
+            <td>
+                <form action="{% url "edit" pk=i.id %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">EDIT</button>
+                </form>
+            </td>
+            <td>
+                <form action="{% url "delete" pk=i.id %}" method ="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        DELETE
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        {% endif %}
+</table>
+
+</div>
+
+</body>
+</html>
